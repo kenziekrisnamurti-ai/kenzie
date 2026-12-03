@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Green House</title>
+    <style>
+        /* Reset & Gaya Dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #1f2937;
+        }
+
+        /* Navbar Hijau */
+        .navbar {
+            background-color: #15803d; /* Warna hijau khas Green House */
+            color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 8%;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 20px;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .navbar-links {
+            list-style: none;
+            display: flex;
+            gap: 28px;
+        }
+
+        .navbar-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: opacity 0.2s ease;
+        }
+
+        .navbar-links a:hover,
+        .navbar-links a.active {
+            opacity: 0.85;
+        }
+
+        /* Header Utama */
+        .header-section {
+            text-align: center;
+            padding: 55px 20px 45px;
+        }
+
+        .header-section h1 {
+            font-size: 34px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 12px;
+        }
+
+        .header-section p {
+            font-size: 16px;
+            color: #6b7280;
+        }
+
+        /* Kontainer Konten 2 Kolom */
+        .contact-wrapper {
+            max-width: 1100px;
+            margin: 0 auto 60px;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 50px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        /* Kolom Kiri: Informasi Kontak */
+        .info-card {
+            background-color: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-icon {
+            font-size: 20px;
+            background-color: #dcfce7;
+            color: #15803d;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .info-text h4 {
+            font-size: 15px;
+            color: #111827;
+            margin-bottom: 4px;
+        }
+
+        .info-text p {
+            font-size: 14px;
+            color: #4b5563;
+            line-height: 1.5;
+        }
+
+        /* Kolom Kanan: Formulir Pesan */
+        .form-card {
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 28px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #1f2937;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #15803d;
+            box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.15);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .btn-kirim {
+            background-color: #15803d;
+            color: #ffffff;
+            border: none;
+            padding: 12px 24px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-kirim:hover {
+            background-color: #166534;
+        }
+
+        /* Notifikasi Sukses */
+        .alert-success {
+            display: none;
+            background-color: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        /* Responsif untuk layar HP */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 16px 5%;
+            }
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="navbar-brand">
+            <span>🌱</span> Green House
+        </a>
+        <ul class="navbar-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Header Judul -->
+    <header class="header-section">
+        <h1>Contact Green House</h1>
+        <p>Hubungi kami untuk mengenal Green House lebih dekat.</p>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="contact-wrapper">
+        
+        <!-- Kolom Kiri: Informasi Kontak -->
+        <section>
+            <h2 class="section-title">Informasi Kontak</h2>
+            <div class="info-card">
+                <div class="info-item">
+                    <div class="info-icon">📍</div>
+                    <div class="info-text">
+                        <h4>Alamat Kebun & Kantor</h4>
+                        <p>Jl. Raya Bogor No. 45, Cibinong, Kabupaten Bogor, Jawa Barat</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">📞</div>
+                    <div class="info-text">
+                        <h4>Telepon / WhatsApp</h4>
+                        <p>+62 812-3456-7890</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">✉️</div>
+                    <div class="info-text">
+                        <h4>Email</h4>
+                        <p>info@greenhouse.id</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">🕒</div>
+                    <div class="info-text">
+                        <h4>Jam Operasional</h4>
+                        <p>Senin – Sabtu: 08.00 – 17.00 WIB</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kolom Kanan: Formulir Pesan -->
+        <section>
+            <h2 class="section-title">Formulir Pesan</h2>
+            <div class="form-card">
+                <div id="alertSuccess" class="alert-success">
+                    Terima kasih! Pesan Anda untuk Green House telah berhasil dikirim.
+                </div>
+
+                <form id="greenHouseForm">
+                    <div class="form-group">
+                        <label for="nama">Nama Lengkap</label>
+                        <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap Anda" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Alamat Email</label>
+                        <input type="email" id="email" name="email" placeholder="contoh@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subjek">Subjek</label>
+                        <input type="text" id="subjek" name="subjek" placeholder="Pertanyaan seputar tanaman / kunjungan" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pesan">Pesan</label>
+                        <textarea id="pesan" name="pesan" placeholder="Tuliskan pesan Anda di sini..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-kirim">Kirim Pesan</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        document.getElementById('greenHouseForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            const alertBox = document.getElementById('alertSuccess');
+            alertBox.style.display = 'block';
+            
+            this.reset();
+
+            setTimeout(() => {
+                alertBox.style.display = 'none';
+            }, 4000);
+        });
+    </script>
+
+</body>
+</html>
